@@ -82,13 +82,13 @@ export default function Hero() {
             style={still ? undefined : { x: row1X }}
             className="whitespace-nowrap text-[19vw] text-transparent [-webkit-text-stroke:1px_rgb(var(--c-fg)/0.16)]"
           >
-            Full-Stack Developer · Full-Stack
+            {"Turning ideas into experiences\u00a0\u00a0\u00a0Turning ideas"}
           </motion.p>
           <motion.p
             style={still ? undefined : { x: row2X }}
             className="whitespace-nowrap bg-gradient-to-r from-cherry/25 to-lime/25 bg-clip-text text-[19vw] text-transparent"
           >
-            Sofía Ibarra · Sofía Ibarra
+            {"Turning ideas into experiences\u00a0\u00a0\u00a0Turning ideas"}
           </motion.p>
         </div>
 

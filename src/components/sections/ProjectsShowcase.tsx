@@ -152,10 +152,7 @@ function ProjectInfo({
       className="relative flex items-start pt-[13vh] lg:items-center lg:pt-0"
     >
       <div className="w-full lg:w-[38%]">
-        <span className="font-display text-sm tracking-[0.2em] text-ink-faint">
-          {pad(index + 1)} / {pad(n)}
-        </span>
-        <h3 className="mt-3 font-display text-display font-medium">{project.title}</h3>
+        <h3 className="font-display text-display font-medium">{project.title}</h3>
         <p className="mt-4 max-w-md text-sm text-ink-muted md:text-base">
           {project.description}
         </p>
@@ -377,17 +374,6 @@ export default function ProjectsShowcase() {
             </div>
           </div>
 
-          {/* Progress */}
-          <div className="absolute bottom-6 left-1/2 flex -translate-x-1/2 gap-2">
-            {projects.map((p, i) => (
-              <span
-                key={p.title}
-                className={`h-1 rounded-full transition-all duration-500 ${
-                  i === active ? "w-8 bg-gradient-to-r from-cherry to-lime" : "w-3 bg-fg/15"
-                }`}
-              />
-            ))}
-          </div>
         </div>
       </div>
     </section>

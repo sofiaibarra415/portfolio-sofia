@@ -3,7 +3,6 @@ import { Space_Grotesk, Inter } from "next/font/google";
 import NavBar from "@/components/layout/NavBar";
 import Footer from "../layout/Footer";
 import CustomCursor from "@/components/motion/CustomCursor";
-import ScrollProgressNav from "@/components/motion/ScrollProgressNav";
 import { initLenis, scrollToHash } from "@/lib/lenis";
 
 const display = Space_Grotesk({
@@ -39,7 +38,6 @@ export default function Layout({ children }: LayoutProps) {
       className={`${display.variable} ${body.variable} font-sans bg-bg text-ink`}
     >
       <CustomCursor />
-      <ScrollProgressNav />
       <NavBar />
       {children}
       <Footer />
