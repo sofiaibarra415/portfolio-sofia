@@ -1,57 +1,73 @@
 export type Project = {
   title: string;
+  /** Short text shown next to the screenshot. Keep it to 1–2 sentences. */
   description: string;
   img: string;
   liveUrl: string;
   codeUrl?: string;
+  /** What you did in the project, e.g. "Full-stack", "Design & build". */
+  role: string;
+  stack: string[];
 };
 
 export const projects: Project[] = [
   {
-    title: "Crossfit Eccomerce",
+    title: "UnqShop",
     description:
-      "CrossFit Essentials App is a web application designed to offer users a wide variety of crossfit products. Users can browse and purchase high-quality items such as clothing, accessories, and specialized equipment. The platform ensures easy and secure navigation, providing a comfortable and efficient shopping experience for crossfit enthusiasts.",
-    img: "/images/crossfit.png",
+      "A full e-commerce: catalog with combinable search filters, cart, card payments, express or branch-pickup shipping and step-by-step order tracking, backed by a Java REST API.",
+    img: "/images/unqshop.jpg",
+    liveUrl: "https://unqshop.vercel.app/",
+    codeUrl: "https://github.com/sofiaibarra415/unqshop",
+    role: "Full-stack development",
+    stack: ["Java", "Javalin", "Next.js", "TypeScript", "JUnit", "Docker"],
+  },
+  {
+    title: "Crossfit Essentials",
+    description:
+      "An e-commerce for crossfit gear: browse by category, check stock, build a cart and place orders stored in Firebase.",
+    img: "/images/crossfit.jpg",
     liveUrl: "https://crossfit-essentials.vercel.app/",
     codeUrl: "https://github.com/sofiaibarra415/crossfit-essentials",
+    role: "Design & development",
+    stack: ["React", "Vite", "Firebase"],
   },
   {
     title: "Sakura Sushi House",
     description:
-      "Sakura Sushi House brings the finest sushi directly to your doorstep. This web application allows users to explore an extensive menu of fresh sushi rolls. With user-friendly navigation and secure transactions, Sakura Sushi House ensures a delightful and hassle-free ordering experience for all sushi enthusiasts.",
-    img: "/images/sushi.svg",
+      "A sushi delivery site: the menu loads from JSON, and the order is built and saved in the browser before checkout.",
+    img: "/images/sushi.jpg",
     liveUrl: "https://sakura-sushi-orcin.vercel.app/",
     codeUrl: "https://github.com/sofiaibarra415/sakura-sushi-house",
-  },
-  {
-    title: "An old Portfolio",
-    description:
-      "This project showcases my skills in front-end development using JavaScript, CSS, and HTML. The website offers a seamless and engaging experience, allowing visitors to explore my professional background, view my portfolio projects, and get in touch with me easily.",
-    img: "/images/old-portfolio.svg",
-    liveUrl: "https://sofiaibarra.vercel.app/",
-    codeUrl: "https://github.com/sofiaibarra415/PORTFOLIO",
-  },
-  {
-    title: "Paloma Sansores",
-    description:
-      "I contribute to the development of this web project where I played a role in frontend develop. Leveraging technologies such as Next.js, Tailwind CSS, and Firebase, we crafted an engaging user interface with a clean design and an intuitive user experience.",
-    img: "/images/paloma.png",
-    liveUrl: "https://www.palomasansores360.com/",
-    codeUrl: "https://github.com/ezeagusibarra001/paloma-sansores",
-  },
-  {
-    title: "Técnica",
-    description:
-      "I am the developer and designer behind this website. It is the start of a goggles e-commerce site. This site offers an eye-catching design for entering users. It was created with Webflow.",
-    img: "/images/tecnica.svg",
-    liveUrl: "https://sofias-fresh-site-fc0c9f.webflow.io/",
+    role: "Design & development",
+    stack: ["JavaScript", "HTML", "CSS"],
   },
   {
     title: "Checkout Pro Integration",
     description:
-      "Checkout Pro is a solution that allows users to make purchases through Mercado Pago payment pages safely and quickly. This is a simple website with Mercado Pago integration to make payments according to the selected amount.",
+      "A small store integrated with Mercado Pago Checkout Pro, so users pay the selected amount safely on Mercado Pago's pages.",
     img: "/images/mercado.png",
     liveUrl: "https://coffee-mp-app.vercel.app/",
     codeUrl: "https://github.com/luespana/mp-app",
+    role: "Payments integration",
+    stack: ["Next.js", "TypeScript", "Mercado Pago API"],
+  },
+  {
+    title: "Técnica",
+    description:
+      "The start of an e-commerce for goggles, with an eye-catching landing that I designed and built.",
+    img: "/images/tecnica.svg",
+    liveUrl: "https://sofias-fresh-site-fc0c9f.webflow.io/",
+    role: "Design & build",
+    stack: ["Webflow"],
+  },
+  {
+    title: "An old Portfolio",
+    description:
+      "My first portfolio, built from scratch: my background, my projects and a way to get in touch.",
+    img: "/images/old-portfolio.svg",
+    liveUrl: "https://sofiaibarra.vercel.app/",
+    codeUrl: "https://github.com/sofiaibarra415/PORTFOLIO",
+    role: "Design & development",
+    stack: ["HTML", "CSS", "JavaScript"],
   },
 ];

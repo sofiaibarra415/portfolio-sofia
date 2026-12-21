@@ -8,7 +8,7 @@ export default function Document() {
         <title>Sofía Ibarra</title>
         <meta
           name="description"
-          content="Hi! I am Lucia. I am a Front End Developer. This is my portfolio. Here you can download my CV and find some of my projects"
+          content="Hi! I am Sofía, a Full-Stack Developer. This is my portfolio. Here you can download my CV and find some of my projects"
         ></meta>
       </Head>
       <body>
