@@ -12,19 +12,24 @@ const config: Config = {
       white: '#FFFFFF',
       black: '#000000',
       bg: {
-        DEFAULT: '#0A0A0F',
-        surface: '#14141F',
-        elevated: '#1C1C29',
+        DEFAULT: 'rgb(var(--c-bg) / <alpha-value>)',
+        surface: 'rgb(var(--c-surface) / <alpha-value>)',
+        elevated: 'rgb(var(--c-elevated) / <alpha-value>)',
       },
       ink: {
-        DEFAULT: '#F4F4F6',
-        muted: '#A6A6B8',
-        faint: '#6C6C80',
+        DEFAULT: 'rgb(var(--c-ink) / <alpha-value>)',
+        muted: 'rgb(var(--c-ink-muted) / <alpha-value>)',
+        faint: 'rgb(var(--c-ink-faint) / <alpha-value>)',
       },
-      border: 'rgba(255,255,255,0.08)',
-      iris: '#6C5CE7',
-      spring: '#37E8A0',
-      flare: '#FF6B57',
+      /** Light lines and overlays on the page: white in dark mode, ink in light mode. */
+      fg: 'rgb(var(--c-fg) / <alpha-value>)',
+      border: 'rgb(var(--c-fg) / 0.1)',
+      // Palette: cherry, blueberry, limeade, strawberry, raspberry.
+      cherry: 'rgb(var(--c-cherry) / <alpha-value>)',
+      blueberry: 'rgb(var(--c-blueberry) / <alpha-value>)',
+      lime: 'rgb(var(--c-lime) / <alpha-value>)',
+      strawberry: 'rgb(var(--c-strawberry) / <alpha-value>)',
+      raspberry: 'rgb(var(--c-raspberry) / <alpha-value>)',
     },
     extend: {
       backgroundImage: {

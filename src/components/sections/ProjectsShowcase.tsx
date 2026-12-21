@@ -89,11 +89,11 @@ function ScreenStrip({ progress }: { progress: MotionValue<number> }) {
           style={{ height: `${100 / projects.length}%` }}
         >
           <div className="flex h-[8%] shrink-0 items-center gap-1.5 bg-[#26263a] px-[2%]">
-            <span className="h-1.5 w-1.5 rounded-full bg-flare" />
+            <span className="h-1.5 w-1.5 rounded-full bg-blueberry" />
             <span className="h-1.5 w-1.5 rounded-full bg-[#F7C948]" />
-            <span className="h-1.5 w-1.5 rounded-full bg-spring" />
+            <span className="h-1.5 w-1.5 rounded-full bg-lime" />
             <span className="ml-[3%] truncate rounded bg-white/10 px-2 text-[9px] text-ink-muted md:text-[11px]">
-              {new URL(project.liveUrl).host}
+              {project.liveUrl ? new URL(project.liveUrl).host : "live demo coming soon"}
             </span>
           </div>
           <div className="relative flex-1">
@@ -162,13 +162,13 @@ function ProjectInfo({
 
         {/* Notes inline on mobile */}
         <div className="mt-4 flex flex-wrap items-center gap-2 lg:hidden">
-          <span className="rounded-full bg-flare px-3 py-1.5 font-display text-xs font-medium">
+          <span className="rounded-full bg-blueberry px-3 py-1.5 font-display text-xs font-medium">
             {project.role}
           </span>
           {project.stack.map((tech) => (
             <span
               key={tech}
-              className="rounded-full bg-spring px-3 py-1.5 font-display text-xs font-medium text-bg"
+              className="rounded-full bg-lime px-3 py-1.5 font-display text-xs font-medium text-bg"
             >
               {tech}
             </span>
@@ -176,20 +176,22 @@ function ProjectInfo({
         </div>
 
         <div className="mt-6 flex items-center gap-6">
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded text-ink transition-colors hover:text-spring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-iris"
-          >
-            Live Preview <ArrowUpRight size={18} />
-          </a>
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded text-ink transition-colors hover:text-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cherry"
+            >
+              Live Preview <ArrowUpRight size={18} />
+            </a>
+          )}
           {project.codeUrl && (
             <a
               href={project.codeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded text-ink transition-colors hover:text-iris focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-iris"
+              className="inline-flex items-center gap-1 rounded text-ink transition-colors hover:text-cherry focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cherry"
             >
               View Code <GithubLogo size={18} />
             </a>
@@ -199,7 +201,7 @@ function ProjectInfo({
 
       {/* Notes flying past the laptop (desktop) */}
       <motion.div style={{ y: roleY }} className="absolute right-0 top-[30%] hidden lg:block">
-        <span className="inline-block rotate-6 rounded-full bg-flare px-5 py-2.5 font-display text-base font-medium shadow-xl">
+        <span className="inline-block rotate-6 rounded-full bg-blueberry px-5 py-2.5 font-display text-base font-medium shadow-xl">
           {project.role}
         </span>
       </motion.div>
@@ -210,7 +212,7 @@ function ProjectInfo({
         {project.stack.map((tech) => (
           <span
             key={tech}
-            className="rounded-full bg-spring px-3 py-1.5 font-display text-sm font-medium text-bg shadow-xl"
+            className="rounded-full bg-lime px-3 py-1.5 font-display text-sm font-medium text-bg shadow-xl"
           >
             {tech}
           </span>
@@ -238,7 +240,7 @@ const STREAKS = Array.from({ length: 90 }, (_, i) => ({
   left: seeded(i) * 100,
   top: seeded(i + 100) * 100,
   length: 4 + seeded(i + 200) * 10,
-  color: seeded(i + 300) > 0.8 ? "bg-iris/50" : seeded(i + 300) > 0.65 ? "bg-spring/40" : "bg-white/10",
+  color: seeded(i + 300) > 0.8 ? "bg-cherry/50" : seeded(i + 300) > 0.65 ? "bg-lime/40" : "bg-fg/10",
 }));
 
 const TICKS = Array.from({ length: SPEED_SCREENS * 10 }, (_, i) => i);
@@ -263,7 +265,7 @@ function SpeedLayer({ progress }: { progress: MotionValue<number> }) {
           {TICKS.map((i) => (
             <span
               key={i}
-              className={`absolute h-px -translate-x-1/2 bg-white/25 ${i % 5 === 0 ? "w-6" : "w-2.5"}`}
+              className={`absolute h-px -translate-x-1/2 bg-fg/25 ${i % 5 === 0 ? "w-6" : "w-2.5"}`}
               style={{ top: `${(i / TICKS.length) * 100}%` }}
             />
           ))}
@@ -329,7 +331,7 @@ export default function ProjectsShowcase() {
           >
             {projects.map((p, i) => (
               <div key={p.title} className="relative h-screen">
-                <span className="absolute right-0 top-[14%] font-display text-[45vw] font-bold leading-none text-transparent [-webkit-text-stroke:1px_rgba(244,244,246,0.12)] lg:right-[8%] lg:text-[26vw]">
+                <span className="absolute right-0 top-[14%] font-display text-[45vw] font-bold leading-none text-transparent [-webkit-text-stroke:1px_rgb(var(--c-fg)/0.14)] lg:right-[8%] lg:text-[26vw]">
                   {pad(i + 1)}
                 </span>
               </div>
@@ -339,11 +341,11 @@ export default function ProjectsShowcase() {
           {/* Rail the laptop travels along (desktop) */}
           <div
             aria-hidden
-            className="pointer-events-none absolute bottom-[8%] top-[8%] hidden w-px bg-white/10 lg:left-[71%] lg:block"
+            className="pointer-events-none absolute bottom-[8%] top-[8%] hidden w-px bg-fg/10 lg:left-[71%] lg:block"
           >
             <motion.div
               style={{ scaleY: railFill }}
-              className="h-full w-full origin-top bg-gradient-to-b from-iris to-spring"
+              className="h-full w-full origin-top bg-gradient-to-b from-cherry to-lime"
             />
           </div>
 
@@ -381,7 +383,7 @@ export default function ProjectsShowcase() {
               <span
                 key={p.title}
                 className={`h-1 rounded-full transition-all duration-500 ${
-                  i === active ? "w-8 bg-gradient-to-r from-iris to-spring" : "w-3 bg-white/15"
+                  i === active ? "w-8 bg-gradient-to-r from-cherry to-lime" : "w-3 bg-fg/15"
                 }`}
               />
             ))}

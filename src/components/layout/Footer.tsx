@@ -35,7 +35,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="md:flex md:flex-row items-center">
-        <p className="font-display bg-gradient-to-r from-iris to-spring bg-clip-text text-transparent">
+        <p className="font-display bg-gradient-to-r from-cherry to-lime bg-clip-text text-transparent">
           Built by Sofía Ibarra :)
         </p>
       </div>

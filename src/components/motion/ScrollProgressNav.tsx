@@ -44,7 +44,7 @@ export default function ScrollProgressNav() {
               {isActive && (
                 <motion.span
                   layoutId="scroll-progress-dot"
-                  className="absolute inset-0 rounded-full bg-gradient-to-r from-iris to-spring"
+                  className="absolute inset-0 rounded-full bg-gradient-to-r from-cherry to-lime"
                   transition={{ type: "spring", stiffness: 300, damping: 25 }}
                 />
               )}

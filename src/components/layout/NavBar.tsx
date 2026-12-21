@@ -5,6 +5,7 @@ import { GithubLogo, LinkedinLogo, X, List } from "@phosphor-icons/react";
 import Image from "next/image";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { scrollToHash } from "@/lib/lenis";
+import ThemeToggle from "./ThemeToggle";
 
 const NAV_LINKS = [
   { id: "home", label: "Home", href: "/#home" },
@@ -82,7 +83,7 @@ export default function NavBar() {
                   {activeId === link.id && (
                     <motion.span
                       layoutId="navbar-underline"
-                      className="absolute left-0 -bottom-1 h-[2px] w-full bg-gradient-to-r from-iris to-spring"
+                      className="absolute left-0 -bottom-1 h-[2px] w-full bg-gradient-to-r from-cherry to-lime"
                       transition={{ type: "spring", stiffness: 300, damping: 25 }}
                     />
                   )}
@@ -104,15 +105,21 @@ export default function NavBar() {
                 className="ml-8 text-ink-muted hover:text-ink transition-colors"
               />
             </Link>
+            <li className="ml-8 list-none">
+              <ThemeToggle />
+            </li>
           </ul>
         </nav>
-        <button
-          onClick={handleNav}
-          className="md:hidden cursor-pointer pl-24 text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-iris rounded"
-          aria-label="Toggle menu"
-        >
-          <List size={30} />
-        </button>
+        <div className="flex items-center gap-4 md:hidden">
+          <ThemeToggle />
+          <button
+            onClick={handleNav}
+            className="cursor-pointer text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cherry rounded"
+            aria-label="Toggle menu"
+          >
+            <List size={30} />
+          </button>
+        </div>
       </div>
 
       <AnimatePresence>
@@ -127,7 +134,7 @@ export default function NavBar() {
             <div className="flex w-full items-center justify-end">
               <button
                 onClick={handleNav}
-                className="cursor-pointer text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-iris rounded"
+                className="cursor-pointer text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cherry rounded"
                 aria-label="Close menu"
               >
                 <X size={30} />

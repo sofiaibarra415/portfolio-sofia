@@ -3,7 +3,8 @@ export type Project = {
   /** Short text shown next to the screenshot. Keep it to 1–2 sentences. */
   description: string;
   img: string;
-  liveUrl: string;
+  /** Leave it out while the project is not published yet. */
+  liveUrl?: string;
   codeUrl?: string;
   /** What you did in the project, e.g. "Full-stack", "Design & build". */
   role: string;
@@ -20,6 +21,15 @@ export const projects: Project[] = [
     codeUrl: "https://github.com/sofiaibarra415/unqshop",
     role: "Full-stack development",
     stack: ["Java", "Javalin", "Next.js", "TypeScript", "JUnit", "Docker"],
+  },
+  {
+    title: "Box Turnos",
+    description:
+      "Class booking for a crossfit box: members book and cancel spots with live capacity, coaches build the schedule. JWT auth with roles, and bookings that never go over capacity.",
+    img: "/images/box-turnos.jpg",
+    codeUrl: "https://github.com/sofiaibarra415/box-turnos",
+    role: "Full-stack development",
+    stack: ["Java", "Spring Boot", "PostgreSQL", "Next.js", "TypeScript", "JUnit"],
   },
   {
     title: "Crossfit Essentials",

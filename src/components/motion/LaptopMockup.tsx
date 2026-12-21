@@ -9,7 +9,7 @@ export default function LaptopMockup({ children, className }: LaptopMockupProps)
   return (
     <div className={className}>
       {/* Lid */}
-      <div className="relative rounded-t-2xl rounded-b-md bg-[#1f1f2b] p-[3%] pb-[4%] shadow-[0_40px_120px_-20px_rgba(108,92,231,0.45)] ring-1 ring-white/10">
+      <div className="relative rounded-t-2xl rounded-b-md bg-[#1f1f2b] p-[3%] pb-[4%] shadow-[0_40px_120px_-20px_rgba(219,19,116,0.4)] ring-1 ring-white/10">
         <span className="absolute left-1/2 top-[1.2%] h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-white/20" />
         <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md bg-bg-elevated">
           {children}

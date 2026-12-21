@@ -15,13 +15,13 @@ import { scrollToHash } from "@/lib/lenis";
  * each one travels while the hero scrolls: different speeds = parallax depth.
  */
 const TAGS = [
-  { label: "React", left: "8%", top: "30%", speed: 0.9, rotate: -8, color: "bg-iris", mobile: true },
-  { label: "Node.js", left: "80%", top: "26%", speed: 1.3, rotate: 6, color: "bg-spring text-bg", mobile: true },
-  { label: "TypeScript", left: "14%", top: "70%", speed: 1.6, rotate: 5, color: "bg-flare", mobile: false },
-  { label: "Next.js", left: "76%", top: "68%", speed: 0.7, rotate: -5, color: "bg-white text-bg", mobile: true },
-  { label: "Firebase", left: "4%", top: "52%", speed: 1.1, rotate: 10, color: "bg-bg-elevated ring-1 ring-white/15", mobile: false },
-  { label: "APIs", left: "88%", top: "48%", speed: 1.8, rotate: -12, color: "bg-flare", mobile: false },
-  { label: "Figma", left: "24%", top: "18%", speed: 1.4, rotate: 4, color: "bg-bg-elevated ring-1 ring-white/15", mobile: false },
+  { label: "React", left: "8%", top: "30%", speed: 0.9, rotate: -8, color: "bg-cherry", mobile: true },
+  { label: "Node.js", left: "80%", top: "26%", speed: 1.3, rotate: 6, color: "bg-lime text-bg", mobile: true },
+  { label: "TypeScript", left: "14%", top: "70%", speed: 1.6, rotate: 5, color: "bg-blueberry", mobile: false },
+  { label: "Next.js", left: "76%", top: "68%", speed: 0.7, rotate: -5, color: "bg-ink text-bg", mobile: true },
+  { label: "Firebase", left: "4%", top: "52%", speed: 1.1, rotate: 10, color: "bg-bg-elevated ring-1 ring-fg/15", mobile: false },
+  { label: "APIs", left: "88%", top: "48%", speed: 1.8, rotate: -12, color: "bg-blueberry", mobile: false },
+  { label: "Figma", left: "24%", top: "18%", speed: 1.4, rotate: 4, color: "bg-bg-elevated ring-1 ring-fg/15", mobile: false },
 ];
 
 function FloatingTag({
@@ -80,13 +80,13 @@ export default function Hero() {
         >
           <motion.p
             style={still ? undefined : { x: row1X }}
-            className="whitespace-nowrap text-[19vw] text-transparent [-webkit-text-stroke:1px_rgba(244,244,246,0.14)]"
+            className="whitespace-nowrap text-[19vw] text-transparent [-webkit-text-stroke:1px_rgb(var(--c-fg)/0.16)]"
           >
             Full-Stack Developer · Full-Stack
           </motion.p>
           <motion.p
             style={still ? undefined : { x: row2X }}
-            className="whitespace-nowrap bg-gradient-to-r from-iris/25 to-spring/25 bg-clip-text text-[19vw] text-transparent"
+            className="whitespace-nowrap bg-gradient-to-r from-cherry/25 to-lime/25 bg-clip-text text-[19vw] text-transparent"
           >
             Sofía Ibarra · Sofía Ibarra
           </motion.p>
@@ -101,7 +101,7 @@ export default function Hero() {
             FULL-STACK DEVELOPER
           </span>
           <h1 className="mt-5 font-display text-hero font-medium">
-            <span className="bg-gradient-to-r from-iris to-spring bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-cherry to-lime bg-clip-text text-transparent">
               Hi! I&apos;m Sofía.
             </span>
           </h1>
@@ -117,7 +117,7 @@ export default function Hero() {
                   e.preventDefault();
                   scrollToHash("#projects");
                 }}
-                className="inline-block rounded-full bg-gradient-to-r from-iris to-spring px-8 py-3 font-display font-medium text-bg transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-iris focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                className="inline-block rounded-full bg-gradient-to-r from-cherry to-lime px-8 py-3 font-display font-medium text-bg transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cherry focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
               >
                 View Projects
               </Link>

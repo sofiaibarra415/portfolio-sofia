@@ -2,17 +2,49 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Colors as "r g b" so Tailwind opacity modifiers (bg-cherry/50) keep working. */
+:root {
+    color-scheme: dark;
+    --c-bg: 18 10 16;
+    --c-surface: 28 17 25;
+    --c-elevated: 39 24 35;
+    --c-ink: 251 239 245;
+    --c-ink-muted: 201 175 190;
+    --c-ink-faint: 140 113 131;
+    --c-fg: 255 255 255;
+    --c-cherry: 219 19 116;
+    --c-blueberry: 185 201 231;
+    --c-lime: 219 229 134;
+    --c-strawberry: 239 192 218;
+    --c-raspberry: 153 30 90;
+}
+
+html.light {
+    color-scheme: light;
+    --c-bg: 255 247 250;
+    --c-surface: 255 255 255;
+    --c-elevated: 251 231 240;
+    --c-ink: 61 10 36;
+    --c-ink-muted: 122 74 98;
+    --c-ink-faint: 166 128 149;
+    --c-fg: 61 10 36;
+    --c-blueberry: 110 138 199;
+    /* Limeade is too light for text on a light page, so light mode uses a deeper shade. */
+    --c-lime: 110 122 18;
+}
+
 html,
 body {
     margin: 0;
     padding: 0;
-    background-color: #0A0A0F;
-    color: #F4F4F6;
+    background-color: rgb(var(--c-bg));
+    color: rgb(var(--c-ink));
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 ::selection {
-    background-color: #6C5CE7;
-    color: #F4F4F6;
+    background-color: rgb(var(--c-cherry));
+    color: #fff;
 }
 
 .custom-cursor-active,

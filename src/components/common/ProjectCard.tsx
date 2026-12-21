@@ -13,7 +13,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
   return (
     <motion.div
       whileHover="hover"
-      className="group w-full max-w-sm rounded-2xl bg-bg-surface border border-border overflow-hidden focus-within:ring-2 focus-within:ring-iris"
+      className="group w-full max-w-sm rounded-2xl bg-bg-surface border border-border overflow-hidden focus-within:ring-2 focus-within:ring-cherry"
     >
       <div className="relative h-40 w-full overflow-hidden bg-bg-elevated">
         <motion.div
@@ -30,21 +30,23 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           {description}
         </p>
         <div className="mt-5 flex items-center gap-5">
-          <a
-            href={liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-sm text-ink hover:text-spring transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-iris rounded"
-          >
-            Live Preview
-            <ArrowUpRight size={16} />
-          </a>
+          {liveUrl && (
+            <a
+              href={liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-sm text-ink hover:text-lime transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cherry rounded"
+            >
+              Live Preview
+              <ArrowUpRight size={16} />
+            </a>
+          )}
           {codeUrl && (
             <a
               href={codeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-sm text-ink hover:text-iris transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-iris rounded"
+              className="inline-flex items-center gap-1 text-sm text-ink hover:text-cherry transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cherry rounded"
             >
               View Code
               <GithubLogo size={16} />
