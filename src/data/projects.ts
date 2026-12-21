@@ -27,6 +27,7 @@ export const projects: Project[] = [
     description:
       "Class booking for a crossfit box: members book and cancel spots with live capacity, coaches build the schedule. JWT auth with roles, and bookings that never go over capacity.",
     img: "/images/box-turnos.jpg",
+    liveUrl: "https://box-turnos.vercel.app/",
     codeUrl: "https://github.com/sofiaibarra415/box-turnos",
     role: "Full-stack development",
     stack: ["Java", "Spring Boot", "PostgreSQL", "Next.js", "TypeScript", "JUnit"],
