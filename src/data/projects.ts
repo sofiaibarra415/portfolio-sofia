@@ -57,6 +57,7 @@ export const projects: Project[] = [
     description:
       "A tip page where the screen fills up like a cup. Payments go through Mercado Pago, with prices and results checked on the server.",
     img: "/images/cafe.png",
+    liveUrl: "https://invitame-un-cafe.vercel.app/",
     codeUrl: "https://github.com/sofiaibarra415/invitame-un-cafe",
     role: "Full-stack development",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Mercado Pago API"],
