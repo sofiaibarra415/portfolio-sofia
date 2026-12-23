@@ -3,12 +3,11 @@ import Image from "next/image";
 import {
   motion,
   MotionValue,
-  useMotionValueEvent,
+  useMotionTemplate,
   useScroll,
   useSpring,
   useTransform,
   useVelocity,
-  transform as interpolate,
 } from "framer-motion";
 import { ArrowUpRight, GithubLogo } from "@phosphor-icons/react";
 import { Project, projects } from "@/data/projects";
@@ -21,17 +20,61 @@ import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 const pad = (n: number) => String(n).padStart(2, "0");
 /** Scroll length of each project, in viewport heights. */
 const SCREENS_PER_PROJECT = 1.2;
+/** Share of a project's scroll, on each side of its middle, where the screen holds. */
+const HOLD = 0.3;
+/** Distance between one project's info and the next, in viewport heights. */
+const INFO_GAP_VH = 62;
 
-function useIsDesktop() {
-  const [isDesktop, setIsDesktop] = useState(false);
+/**
+ * Where the laptop is along the list of projects, as a decimal: 2 is level with
+ * the third one, 2.5 is halfway to the next. It always moves with the scroll,
+ * only slower when it meets a project, so there is time to read. It starts
+ * before the first one and stays with the last.
+ */
+function projectPosition(progress: number) {
+  const raw = Math.min(projects.length - 1, progress * projects.length - 0.5);
+  const index = Math.floor(raw);
+  const t = raw - index;
+  const eased = t * t * (3 - 2 * t);
+  return index + 0.3 * t + 0.7 * eased;
+}
+
+/** On mobile, where the laptop starts, in viewport heights from the top. */
+const MOBILE_TOP_VH = 7;
+/** Room the laptop and the longest info need on mobile, in pixels. */
+const MOBILE_CONTENT_PX = 660;
+
+/**
+ * Desktop or mobile layout, and how far down the laptop travels over the whole
+ * section (in viewport heights). On mobile that is whatever space is left once
+ * the laptop and its info fit.
+ */
+function useStage() {
+  const [stage, setStage] = useState({ isDesktop: false, travel: 12 });
   useEffect(() => {
     const query = window.matchMedia("(min-width: 1024px)");
-    const update = () => setIsDesktop(query.matches);
+    let width = 0;
+    const update = () => {
+      // Mobile browsers resize when their toolbar hides: only width matters.
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
+      const h = window.innerHeight;
+      const free = ((h - MOBILE_CONTENT_PX) / h) * 100;
+      // Same size as in the laptop's className below.
+      const laptop = Math.min(width * 0.41, 672, h * 0.95) * 0.66 + 16;
+      const freeDesktop = ((h - laptop) / h) * 100 - 12;
+      setStage({
+        isDesktop: query.matches,
+        travel: query.matches
+          ? Math.min(46, Math.max(10, freeDesktop))
+          : Math.min(24, Math.max(5, free)),
+      });
+    };
     update();
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
   }, []);
-  return isDesktop;
+  return stage;
 }
 
 function Header() {
@@ -68,7 +111,7 @@ function useScreenOffset(progress: MotionValue<number>) {
   const input: number[] = [];
   const output: string[] = [];
   projects.forEach((_, i) => {
-    const hold = 0.3 / n;
+    const hold = HOLD / n;
     input.push(Math.max(0, i / n + 0.5 / n - hold), Math.min(1, i / n + 0.5 / n + hold));
     output.push(`${(-i * 100) / n}%`, `${(-i * 100) / n}%`);
   });
@@ -111,54 +154,41 @@ function ScreenStrip({ progress }: { progress: MotionValue<number> }) {
   );
 }
 
-/**
- * Height of each project's block of info, in viewport heights. It matches the
- * scroll distance per project so the info moves exactly with the page.
- */
-const INFO_BLOCK_VH = ((projects.length * SCREENS_PER_PROJECT - 1) / projects.length) * 100;
-
 function ProjectInfo({
   project,
   index,
   progress,
-  height,
+  isDesktop,
 }: {
   project: Project;
   index: number;
   progress: MotionValue<number>;
-  height: number;
+  isDesktop: boolean;
 }) {
-  const n = projects.length;
-  const centre = (index + 0.5) / n;
-  const span = 1 / n;
-
-  // Fades in from below, fades out as it leaves through the top.
-  // (Function form: framer's hardware-accelerated path rejects ranges that
-  // reach outside 0–1, which the first and last projects need.)
-  const opacity = useTransform(progress, (v) =>
-    interpolate(
-      v,
-      [centre - 0.75 * span, centre - 0.3 * span, centre + 0.25 * span, centre + 0.6 * span],
-      [0, 1, 1, 0]
-    )
+  // The info is already there, dimmed, before the laptop arrives, and lights up
+  // as they meet. On mobile it leaves behind the laptop, so it fades out fast.
+  const opacity = useTransform(progress, (v) => {
+    const distance = projectPosition(v) - index;
+    if (!isDesktop && distance > 0) return Math.max(0, 1 - 5 * distance);
+    return Math.max(0.45, 1.1 - 1.3 * Math.abs(distance));
+  });
+  // Only the project the laptop is at catches clicks.
+  const pointerEvents = useTransform(progress, (v) =>
+    Math.abs(projectPosition(v) - index) < 0.5 ? "auto" : "none"
   );
-  // The notes rush past the laptop faster than the text.
-  const roleY = useTransform(progress, [centre - span, centre + span], ["40vh", "-40vh"]);
-  const stackY = useTransform(progress, [centre - span, centre + span], ["70vh", "-70vh"]);
 
   return (
     <motion.div
-      style={{ height: `${height}vh`, opacity }}
-      className="relative flex items-start pt-[13vh] lg:items-center lg:pt-0"
+      style={{ height: `${INFO_GAP_VH}vh`, opacity, pointerEvents }}
+      className="relative flex items-start justify-center pt-[calc(min(72vw,20rem)*0.66_+_2.75rem)] lg:items-center lg:justify-start lg:pt-0"
     >
-      <div className="w-full lg:w-[38%]">
+      <div className="w-full max-w-md lg:w-[36%] lg:max-w-none">
         <h3 className="font-display text-display font-medium">{project.title}</h3>
         <p className="mt-4 max-w-md text-sm text-ink-muted md:text-base">
           {project.description}
         </p>
 
-        {/* Notes inline on mobile */}
-        <div className="mt-4 flex flex-wrap items-center gap-2 lg:hidden">
+        <div className="mt-4 flex max-w-md flex-wrap items-center gap-2 lg:mt-6">
           <span className="rounded-full bg-blueberry text-[#1F0A18] px-3 py-1.5 font-display text-xs font-medium">
             {project.role}
           </span>
@@ -195,26 +225,6 @@ function ProjectInfo({
           )}
         </div>
       </div>
-
-      {/* Notes flying past the laptop (desktop) */}
-      <motion.div style={{ y: roleY }} className="absolute right-0 top-[30%] hidden lg:block">
-        <span className="inline-block rotate-6 rounded-full bg-blueberry text-[#1F0A18] px-5 py-2.5 font-display text-base font-medium shadow-xl">
-          {project.role}
-        </span>
-      </motion.div>
-      <motion.div
-        style={{ y: stackY }}
-        className="absolute bottom-[30%] left-[44%] hidden max-w-xs -rotate-3 flex-wrap gap-2 lg:flex"
-      >
-        {project.stack.map((tech) => (
-          <span
-            key={tech}
-            className="rounded-full bg-lime px-3 py-1.5 font-display text-sm font-medium text-bg shadow-xl"
-          >
-            {tech}
-          </span>
-        ))}
-      </motion.div>
     </motion.div>
   );
 }
@@ -257,26 +267,42 @@ function SpeedLayer({ progress }: { progress: MotionValue<number> }) {
             style={{ left: `${s.left}%`, top: `${s.top}%`, height: `${s.length}vh` }}
           />
         ))}
-        {/* Ruler ticks along the laptop's rail */}
-        <div className="absolute inset-y-0 hidden lg:left-[71%] lg:block">
-          {TICKS.map((i) => (
-            <span
-              key={i}
-              className={`absolute h-px -translate-x-1/2 bg-fg/25 ${i % 5 === 0 ? "w-6" : "w-2.5"}`}
-              style={{ top: `${(i / TICKS.length) * 100}%` }}
-            />
-          ))}
-        </div>
       </motion.div>
+    </div>
+  );
+}
+
+/** The rail the laptop travels along, with ruler ticks rushing past it (desktop). */
+function Rail({ progress }: { progress: MotionValue<number> }) {
+  const ticksY = useTransform(progress, [0, 1], ["0vh", `${-(SPEED_SCREENS - 1) * 100}vh`]);
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none absolute inset-y-0 hidden w-px lg:left-[71%] lg:block"
+    >
+      <motion.div style={{ y: ticksY, height: `${SPEED_SCREENS * 100}vh` }} className="relative">
+        {TICKS.map((i) => (
+          <span
+            key={i}
+            className={`absolute h-px -translate-x-1/2 bg-fg/25 ${i % 5 === 0 ? "w-6" : "w-2.5"}`}
+            style={{ top: `${(i / TICKS.length) * 100}%` }}
+          />
+        ))}
+      </motion.div>
+      <div className="absolute inset-x-0 bottom-[8%] top-[8%] bg-fg/10">
+        <motion.div
+          style={{ scaleY: progress }}
+          className="h-full w-full origin-top bg-gradient-to-b from-cherry to-lime"
+        />
+      </div>
     </div>
   );
 }
 
 export default function ProjectsShowcase() {
   const still = usePrefersReducedMotion();
-  const isDesktop = useIsDesktop();
+  const { isDesktop, travel } = useStage();
   const ref = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
   const n = projects.length;
 
   const { scrollYProgress } = useScroll({
@@ -284,26 +310,25 @@ export default function ProjectsShowcase() {
     offset: ["start start", "end end"],
   });
 
-  useMotionValueEvent(scrollYProgress, "change", (v) => {
-    setActive(Math.min(n - 1, Math.floor(v * n)));
-  });
-
-  // The info moves at exactly scroll speed: block i is centred on screen
-  // halfway through its stretch of scroll.
-  const infoY = useTransform(scrollYProgress, (v) => `${50 - v * n * INFO_BLOCK_VH}vh`);
-
   // One continuous descent over the whole section: the laptop never goes back up.
   const descent = useSpring(scrollYProgress, { stiffness: 160, damping: 30 });
-  const amplitude = isDesktop ? 30 : 12;
-  const laptopY = useTransform(descent, [0, 1], [`${-amplitude}vh`, `${amplitude}vh`]);
+  // Desktop: around the middle of the screen. Mobile: down from the top.
+  const laptopVh = useTransform(descent, (v) => (isDesktop ? v - 0.5 : v) * travel);
+  const laptopY = useMotionTemplate`${laptopVh}vh`;
+
+  // The info rises with the page while the laptop goes down, and they line up
+  // when they meet: side by side on desktop, right under it on mobile.
+  const infoVh = useTransform([scrollYProgress, laptopVh], ([v, laptop]: number[]) =>
+    isDesktop
+      ? 50 + laptop - (projectPosition(v) + 0.5) * INFO_GAP_VH
+      : MOBILE_TOP_VH + laptop - projectPosition(v) * INFO_GAP_VH
+  );
+  const infoY = useMotionTemplate`${infoVh}vh`;
 
   // Back layer: the numbers sit on a tall track that rises past the laptop,
   // like the page sliding by the bottle.
   // Each number is centred on screen halfway through its project.
   const trackY = useTransform(scrollYProgress, [0, 1], ["50vh", `${-(n - 0.5) * 100}vh`]);
-
-  // A rail beside the laptop that fills as it goes down.
-  const railFill = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   // Tilts with scroll speed and settles back, like the bottle swaying.
   const { scrollY } = useScroll();
@@ -335,18 +360,9 @@ export default function ProjectsShowcase() {
             ))}
           </motion.div>
 
-          {/* Rail the laptop travels along (desktop) */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute bottom-[8%] top-[8%] hidden w-px bg-fg/10 lg:left-[71%] lg:block"
-          >
-            <motion.div
-              style={{ scaleY: railFill }}
-              className="h-full w-full origin-top bg-gradient-to-b from-cherry to-lime"
-            />
-          </div>
-
           <div className="relative mx-auto h-full max-w-7xl">
+            <Rail progress={scrollYProgress} />
+
             {/* Info track: each project rises with the scroll and leaves through the top */}
             <motion.div style={{ y: infoY }} className="absolute inset-x-0 top-0 z-20">
               {projects.map((p, i) => (
@@ -355,17 +371,17 @@ export default function ProjectsShowcase() {
                   project={p}
                   index={i}
                   progress={scrollYProgress}
-                  height={INFO_BLOCK_VH}
+                  isDesktop={isDesktop}
                 />
               ))}
             </motion.div>
 
             {/* The laptop, travelling down */}
-            <div className="pointer-events-none absolute inset-x-0 bottom-[6%] top-[52%] z-10 flex items-center justify-center lg:inset-y-0 lg:left-[42%] lg:right-0">
+            <div className="pointer-events-none absolute inset-x-0 top-[7vh] z-30 flex justify-center lg:inset-y-0 lg:z-10 lg:items-center lg:left-[42%] lg:right-0">
               <motion.div
                 aria-hidden
                 style={{ y: laptopY, rotate }}
-                className="w-[64vw] max-w-xs lg:w-[30vw] lg:max-w-lg"
+                className="w-[72vw] max-w-xs lg:w-[min(41vw,42rem,95vh)] lg:max-w-none"
               >
                 <LaptopMockup>
                   <ScreenStrip progress={scrollYProgress} />
@@ -373,7 +389,6 @@ export default function ProjectsShowcase() {
               </motion.div>
             </div>
           </div>
-
         </div>
       </div>
     </section>
