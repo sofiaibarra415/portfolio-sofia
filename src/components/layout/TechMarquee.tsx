@@ -4,6 +4,7 @@ import type { IconType } from "react-icons";
 import {
   SiMysql,
   SiPhp,
+  SiPython,
   SiHtml5,
   SiHaskell,
   SiCplusplus,
@@ -37,6 +38,7 @@ const TECHS: TechItem[] = [
   { name: "PHP", Icon: SiPhp, color: "#777BB4" },
   { name: "HTML", Icon: SiHtml5, color: "#E34F26" },
   { name: "Java", Icon: DiJava, color: "#F89820" },
+  { name: "Python", Icon: SiPython, color: "#3776AB" },
   { name: "C", Icon: SiC, color: "#A8B9CC" },
   { name: "C++", Icon: SiCplusplus, color: "#00599C" },
   { name: "Haskell", Icon: SiHaskell, color: "#5D4F85" },
@@ -44,7 +46,7 @@ const TECHS: TechItem[] = [
 
 export default function TechMarquee() {
   return (
-    <div className="mt-12 grid grid-cols-4 sm:grid-cols-5 lg:grid-cols-10 gap-x-6 gap-y-10 justify-items-center">
+    <div className="mt-12 grid grid-cols-3 sm:grid-cols-7 gap-x-6 gap-y-10 justify-items-center">
       {TECHS.map((item, i) => (
         <RevealOnScroll key={item.name} delay={i * 0.05}>
           <motion.div
