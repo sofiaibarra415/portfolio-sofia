@@ -53,14 +53,13 @@ export const projects: Project[] = [
     stack: ["JavaScript", "HTML", "CSS"],
   },
   {
-    title: "Checkout Pro Integration",
+    title: "Buy me a coffee",
     description:
-      "A small store integrated with Mercado Pago Checkout Pro, so users pay the selected amount safely on Mercado Pago's pages.",
-    img: "/images/mercado.png",
-    liveUrl: "https://coffee-mp-app.vercel.app/",
-    codeUrl: "https://github.com/luespana/mp-app",
-    role: "Payments integration",
-    stack: ["Next.js", "TypeScript", "Mercado Pago API"],
+      "A tip page where the screen fills up like a cup. Payments go through Mercado Pago, with prices and results checked on the server.",
+    img: "/images/cafe.png",
+    codeUrl: "https://github.com/sofiaibarra415/invitame-un-cafe",
+    role: "Full-stack development",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Mercado Pago API"],
   },
   {
     title: "Técnica",
