@@ -37,6 +37,7 @@ export const projects: Project[] = [
     description:
       "An operating system you can watch: characters queue for the CPU, memory and printer, and two schedulers race side by side. Based on a kernel I built in Python with two classmates.",
     img: "/images/simulador.png",
+    liveUrl: "https://simulador-so-pied.vercel.app/",
     codeUrl: "https://github.com/sofiaibarra415/simulador-so",
     role: "Simulation & design",
     stack: ["Python", "TypeScript", "Next.js", "Operating systems"],
