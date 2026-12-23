@@ -159,7 +159,7 @@ function ProjectInfo({
 
         {/* Notes inline on mobile */}
         <div className="mt-4 flex flex-wrap items-center gap-2 lg:hidden">
-          <span className="rounded-full bg-blueberry px-3 py-1.5 font-display text-xs font-medium">
+          <span className="rounded-full bg-blueberry text-[#1F0A18] px-3 py-1.5 font-display text-xs font-medium">
             {project.role}
           </span>
           {project.stack.map((tech) => (
@@ -198,7 +198,7 @@ function ProjectInfo({
 
       {/* Notes flying past the laptop (desktop) */}
       <motion.div style={{ y: roleY }} className="absolute right-0 top-[30%] hidden lg:block">
-        <span className="inline-block rotate-6 rounded-full bg-blueberry px-5 py-2.5 font-display text-base font-medium shadow-xl">
+        <span className="inline-block rotate-6 rounded-full bg-blueberry text-[#1F0A18] px-5 py-2.5 font-display text-base font-medium shadow-xl">
           {project.role}
         </span>
       </motion.div>

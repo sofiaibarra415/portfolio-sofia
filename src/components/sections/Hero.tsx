@@ -15,12 +15,12 @@ import { scrollToHash } from "@/lib/lenis";
  * each one travels while the hero scrolls: different speeds = parallax depth.
  */
 const TAGS = [
-  { label: "React", left: "8%", top: "30%", speed: 0.9, rotate: -8, color: "bg-cherry", mobile: true },
+  { label: "React", left: "8%", top: "30%", speed: 0.9, rotate: -8, color: "bg-cherry text-white", mobile: true },
   { label: "Node.js", left: "80%", top: "26%", speed: 1.3, rotate: 6, color: "bg-lime text-bg", mobile: true },
-  { label: "TypeScript", left: "14%", top: "70%", speed: 1.6, rotate: 5, color: "bg-blueberry", mobile: false },
+  { label: "TypeScript", left: "14%", top: "70%", speed: 1.6, rotate: 5, color: "bg-blueberry text-[#1F0A18]", mobile: false },
   { label: "Next.js", left: "76%", top: "68%", speed: 0.7, rotate: -5, color: "bg-ink text-bg", mobile: true },
   { label: "Firebase", left: "4%", top: "52%", speed: 1.1, rotate: 10, color: "bg-bg-elevated ring-1 ring-fg/15", mobile: false },
-  { label: "APIs", left: "88%", top: "48%", speed: 1.8, rotate: -12, color: "bg-blueberry", mobile: false },
+  { label: "APIs", left: "88%", top: "48%", speed: 1.8, rotate: -12, color: "bg-blueberry text-[#1F0A18]", mobile: false },
   { label: "Figma", left: "24%", top: "18%", speed: 1.4, rotate: 4, color: "bg-bg-elevated ring-1 ring-fg/15", mobile: false },
 ];
 
@@ -58,9 +58,10 @@ export default function Hero() {
     offset: ["start start", "end end"],
   });
 
-  // Back layer: giant words sliding in opposite directions.
-  const row1X = useTransform(scrollYProgress, [0, 1], ["0%", "-35%"]);
-  const row2X = useTransform(scrollYProgress, [0, 1], ["-35%", "0%"]);
+  // Back layer: one phrase split in two rows that slide in opposite directions.
+  // The slide is short enough that no letter ever leaves the screen.
+  const row1X = useTransform(scrollYProgress, [0, 1], ["0vw", "12vw"]);
+  const row2X = useTransform(scrollYProgress, [0, 1], ["0vw", "-4vw"]);
 
   // Front layer: the intro drifts up slower than the tags and fades out.
   const introY = useTransform(scrollYProgress, [0, 1], ["0vh", "-25vh"]);
@@ -76,19 +77,19 @@ export default function Hero() {
         {/* Back layer */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 flex select-none flex-col justify-between py-[12vh] font-display font-bold uppercase leading-none"
+          className="pointer-events-none absolute inset-0 flex select-none flex-col justify-between px-[4vw] py-[14vh] font-display font-bold uppercase leading-none"
         >
           <motion.p
             style={still ? undefined : { x: row1X }}
-            className="whitespace-nowrap text-[19vw] text-transparent [-webkit-text-stroke:1px_rgb(var(--c-fg)/0.16)]"
+            className="self-start whitespace-nowrap text-[12vw] text-transparent md:text-[8.5vw] [-webkit-text-stroke:1px_rgb(var(--c-fg)/0.16)]"
           >
-            {"Turning ideas into experiences\u00a0\u00a0\u00a0Turning ideas"}
+            Turning <br className="md:hidden" />ideas
           </motion.p>
           <motion.p
             style={still ? undefined : { x: row2X }}
-            className="whitespace-nowrap bg-gradient-to-r from-cherry/25 to-lime/25 bg-clip-text text-[19vw] text-transparent"
+            className="self-end whitespace-nowrap bg-gradient-to-r from-cherry/25 to-lime/25 bg-clip-text text-right text-[12vw] text-transparent md:text-[8.5vw]"
           >
-            {"Turning ideas into experiences\u00a0\u00a0\u00a0Turning ideas"}
+            into <br className="md:hidden" />experiences
           </motion.p>
         </div>
 
