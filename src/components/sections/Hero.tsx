@@ -4,6 +4,7 @@ import {
   motion,
   MotionValue,
   useScroll,
+  useMotionTemplate,
   useTransform,
 } from "framer-motion";
 import MagneticButton from "@/components/motion/MagneticButton";
@@ -33,7 +34,7 @@ function FloatingTag({
   progress: MotionValue<number>;
   still: boolean;
 }) {
-  const y = useTransform(progress, [0, 1], ["0vh", `${-tag.speed * 60}vh`]);
+  const y = useTransform(progress, [0, 1], ["0vh", `${-tag.speed * 120}vh`]);
   const rotate = useTransform(progress, [0, 1], [tag.rotate, tag.rotate * -1.5]);
 
   return (
@@ -58,38 +59,43 @@ export default function Hero() {
     offset: ["start start", "end end"],
   });
 
-  // Back layer: one phrase split in two rows that slide in opposite directions.
-  // The slide is short enough that no letter ever leaves the screen.
-  const row1X = useTransform(scrollYProgress, [0, 1], ["0vw", "12vw"]);
-  const row2X = useTransform(scrollYProgress, [0, 1], ["0vw", "-4vw"]);
+  // Back layer: the phrase is wider than the screen, so scrolling slides it
+  // from its first letter to its last. In translateX, 100% is the row's own
+  // width. The second row starts further right and catches up at the end.
+  const slide = useTransform(scrollYProgress, [0, 0.92], [0, 1]);
+  const lag = useTransform(slide, [0, 1], [35, 0]);
+  const row1 = useMotionTemplate`translateX(calc(${slide} * (92vw - 100%)))`;
+  const row2 = useMotionTemplate`translateX(calc(${slide} * (92vw - 100%) + ${lag}vw))`;
 
   // Front layer: the intro drifts up slower than the tags and fades out.
-  const introY = useTransform(scrollYProgress, [0, 1], ["0vh", "-25vh"]);
-  const introOpacity = useTransform(scrollYProgress, [0.4, 0.9], [1, 0]);
+  const introY = useTransform(scrollYProgress, [0, 0.5], ["0vh", "-25vh"]);
+  // The range covers 0 to 1 on purpose: the browser runs this one natively, and
+  // past the last keyframe it would go back to fully visible.
+  const introOpacity = useTransform(scrollYProgress, [0, 0.2, 0.45, 1], [1, 1, 0, 0]);
 
   return (
     <section
       id="home"
       ref={ref}
-      className={`relative ${still ? "" : "h-[200vh]"}`}
+      className={`relative ${still ? "" : "h-[300vh]"}`}
     >
       <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden">
         {/* Back layer */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 flex select-none flex-col justify-between px-[4vw] py-[14vh] font-display font-bold uppercase leading-none"
+          className="pointer-events-none absolute inset-0 flex select-none flex-col justify-between px-[4vw] py-[12vh] font-display font-bold uppercase leading-none"
         >
           <motion.p
-            style={still ? undefined : { x: row1X }}
-            className="self-start whitespace-nowrap text-[12vw] text-transparent md:text-[8.5vw] [-webkit-text-stroke:1px_rgb(var(--c-fg)/0.16)]"
+            style={still ? undefined : { transform: row1 }}
+            className={`w-max whitespace-nowrap text-transparent [-webkit-text-stroke:1px_rgb(var(--c-fg)/0.16)] ${still ? "text-[5vw]" : "text-[19vw]"}`}
           >
-            Turning <br className="md:hidden" />ideas
+            Turning ideas into experiences
           </motion.p>
           <motion.p
-            style={still ? undefined : { x: row2X }}
-            className="self-end whitespace-nowrap bg-gradient-to-r from-cherry/25 to-lime/25 bg-clip-text text-right text-[12vw] text-transparent md:text-[8.5vw]"
+            style={still ? undefined : { transform: row2 }}
+            className={`w-max whitespace-nowrap bg-gradient-to-r from-cherry/25 to-lime/25 bg-clip-text text-transparent ${still ? "text-[5vw]" : "text-[19vw]"}`}
           >
-            into <br className="md:hidden" />experiences
+            Turning ideas into experiences
           </motion.p>
         </div>
 

@@ -10,8 +10,8 @@ import toast from "react-hot-toast";
 import { downloadCv } from "@/utils/downloadFile";
 
 export default function Home() {
-  const handleDownload = () => {
-    downloadCv("Sofia Ibarra - Resume.pdf");
+  const handleDownload = (fileName: string) => {
+    downloadCv(fileName);
     toast.success("Download started");
   };
 
@@ -48,8 +48,18 @@ export default function Home() {
             </p>
           </RevealOnScroll>
 
-          <RevealOnScroll delay={0.2} className="pt-10">
-            <Button label="Download CV" onClick={handleDownload} />
+          <RevealOnScroll
+            delay={0.2}
+            className="flex flex-col items-center gap-4 pt-10 sm:flex-row"
+          >
+            <Button
+              label="Download CV in English"
+              onClick={() => handleDownload("Sofia Ibarra - Resume (EN).pdf")}
+            />
+            <Button
+              label="Descargar CV en español"
+              onClick={() => handleDownload("Sofia Ibarra - CV (ES).pdf")}
+            />
           </RevealOnScroll>
         </div>
       </Container>
