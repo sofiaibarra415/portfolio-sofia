@@ -37,6 +37,15 @@ const config: Config = {
         'gradient-conic':
           'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
       },
+      keyframes: {
+        // The row holds two copies of the phrase: -50% is one full copy.
+        phrase: { to: { transform: 'translateX(-50%)' } },
+      },
+      animation: {
+        phrase: 'phrase 32s linear infinite',
+        // Starts part-way through, so the two rows never line up.
+        'phrase-slow': 'phrase 44s linear -8s infinite',
+      },
       fontFamily: {
         display: ['var(--font-display)', 'sans-serif'],
         sans: ['var(--font-body)', 'sans-serif'],

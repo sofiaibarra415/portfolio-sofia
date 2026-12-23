@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 
 type Theme = "dark" | "light";
 
-/** Switches between the dark and light themes and remembers the choice. */
+/** Switches between the light (default) and dark themes and remembers the choice. */
 export default function ThemeToggle({ className = "" }: { className?: string }) {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
     setTheme(document.documentElement.classList.contains("light") ? "light" : "dark");
