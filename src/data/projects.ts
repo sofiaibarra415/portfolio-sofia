@@ -33,6 +33,15 @@ export const projects: Project[] = [
     stack: ["Java", "Spring Boot", "PostgreSQL", "Next.js", "TypeScript", "JUnit"],
   },
   {
+    title: "Who gets the CPU?",
+    description:
+      "An operating system you can watch: characters queue for the CPU, memory and printer, and two schedulers race side by side. Based on a kernel I built in Python with two classmates.",
+    img: "/images/simulador.png",
+    codeUrl: "https://github.com/sofiaibarra415/simulador-so",
+    role: "Simulation & design",
+    stack: ["Python", "TypeScript", "Next.js", "Operating systems"],
+  },
+  {
     title: "Crossfit Essentials",
     description:
       "An e-commerce for crossfit gear: browse by category, check stock, build a cart and place orders stored in Firebase.",
